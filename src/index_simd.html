@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAD A1 — SHA1 em WebAssembly</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.3rem; }
+  button { font-size: 1rem; padding: 0.4rem 1rem; margin-right: 0.5rem; }
+  #out { font-family: ui-monospace, monospace; white-space: pre-wrap; background: #8881; padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+  input[type=file] { margin: 0.5rem 0; }
+  .rate { font-size: 1.6rem; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>AAD A1 — pesquisa SHA1 (32 bits a zero) em WebAssembly</h1>
+<p>Carrega um ficheiro <code>.a1job</code> (gerado por <code>wasm_host</code>) e carrega em <b>Começar</b>.
+A pesquisa corre no teu browser, compilada de C para WebAssembly.</p>
+
+<input type="file" id="jobfile" accept=".a1job">
+<div>
+  <button id="bench" disabled>Benchmark (10 s)</button>
+  <button id="search" disabled>Procurar solução</button>
+  <button id="stop" disabled>Parar</button>
+</div>
+<div id="out">(nenhum ficheiro carregado)</div>
+
+<script src="wasm_simd.js"></script>
+<script>
+let M = null, jobBytes = null, jobPtr = 0, loPtr = 0, hiPtr = 0, nTail = 1, running = false;
+const out = document.getElementById('out');
+const CHUNK = 1 << 20;
+
+A1Module().then((mod) => {
+  M = mod;
+  loPtr = M._malloc(4); hiPtr = M._malloc(4);
+  log('WebAssembly carregado. Escolhe um ficheiro .a1job.');
+});
+
+function log(s) { out.textContent = s; }
+
+document.getElementById('jobfile').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    jobBytes = new Uint8Array(rd.result);
+    if (jobPtr) M._free(jobPtr);
+    jobPtr = M._malloc(jobBytes.length);
+    M.HEAPU8.set(jobBytes, jobPtr);
+    nTail = new Uint32Array(jobBytes.buffer, 0, 1)[0];
+    for (const id of ['bench', 'search']) document.getElementById(id).disabled = false;
+    log(`Job carregado (${jobBytes.length} bytes, ${nTail} bloco(s) por tentativa). Pronto.`);
+  };
+  rd.readAsArrayBuffer(f);
+});
+
+const search = () => M.ccall('wasm_search', 'number',
+  ['number', 'bigint', 'bigint', 'number', 'number'], [jobPtr, base, BigInt(CHUNK), loPtr, hiPtr]);
+
+let base = 0n;
+function run(mode, limitSec) {
+  if (running) return;
+  running = true;
+  base = 0n;
+  let attempts = 0n;
+  const t0 = performance.now();
+  document.getElementById('stop').disabled = false;
+  function step() {
+    if (!running) return;
+    const hit = M.ccall('wasm_search', 'number',
+      ['number', 'bigint', 'bigint', 'number', 'number'], [jobPtr, base, BigInt(CHUNK), loPtr, hiPtr]);
+    attempts += BigInt(CHUNK);
+    base += BigInt(CHUNK);
+    const dt = (performance.now() - t0) / 1000;
+    const aps = Number(attempts) / dt;
+    if (hit && mode === 'search') {
+      const c = BigInt(M.HEAPU32[loPtr >> 2]) | (BigInt(M.HEAPU32[hiPtr >> 2]) << 32n);
+      log(`Solução encontrada!\ncontador = ${c}\ntentativas = ${attempts}\n` +
+          `tempo = ${dt.toFixed(2)} s\nvelocidade = ${fmt(aps)} tentativas/s`);
+      running = false; document.getElementById('stop').disabled = true;
+      return;
+    }
+    out.innerHTML = `<span class="rate">${fmt(aps)}</span> tentativas/s\n` +
+      `tentativas = ${attempts}\ntempo = ${dt.toFixed(1)} s\n` +
+      `(${fmt(aps * nTail)} blocos SHA1/s)`;
+    if (limitSec && dt >= limitSec) { running = false; document.getElementById('stop').disabled = true; return; }
+    setTimeout(step, 0);
+  }
+  step();
+}
+
+function fmt(x) { return x.toLocaleString('pt-PT', { maximumFractionDigits: 0 }); }
+
+document.getElementById('bench').onclick = () => run('bench', 10);
+document.getElementById('search').onclick = () => run('search', 0);
+document.getElementById('stop').onclick = () => { running = false; document.getElementById('stop').disabled = true; };
+</script>
+</body>
+</html>

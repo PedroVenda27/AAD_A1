@@ -1,0 +1,4 @@
+parse_png
+sha1_cpu_tests
+sha1_cuda_test
+sha1_cuda_kernel.cubin

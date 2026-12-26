@@ -1,0 +1,32 @@
+=== benchmark 20 s examples/deti_4_2_37_original.pdf
+implementation ... wasm (node)
+file type ........ PDF
+chunks/attempt ... 1 (only the tail chunks are recomputed)
+attempts ......... 100663296 in 20.122 s
+attempts/s ....... 5002748 (3.002e+8 per minute)
+chunk updates/s .. 5002748 (3.002e+8 per minute)
+solutions ........ 0
+=== benchmark 20 s examples/example_frame_001_original.png
+implementation ... wasm (node)
+file type ........ PNG
+chunks/attempt ... 1 (only the tail chunks are recomputed)
+attempts ......... 88080384 in 20.390 s
+attempts/s ....... 4319710 (2.592e+8 per minute)
+chunk updates/s .. 4319710 (2.592e+8 per minute)
+solutions ........ 0
+=== benchmark 20 s examples/example_frame_001.ppm
+implementation ... wasm (node)
+file type ........ PPM
+chunks/attempt ... 1 (only the tail chunks are recomputed)
+attempts ......... 83886080 in 20.309 s
+attempts/s ....... 4130449 (2.478e+8 per minute)
+chunk updates/s .. 4130449 (2.478e+8 per minute)
+solutions ........ 0
+=== benchmark 20 s inputs/example_frame_001.gif
+implementation ... wasm (node)
+file type ........ GIF
+chunks/attempt ... 1 (only the tail chunks are recomputed)
+attempts ......... 96468992 in 20.135 s
+attempts/s ....... 4791133 (2.875e+8 per minute)
+chunk updates/s .. 4791133 (2.875e+8 per minute)
+solutions ........ 0

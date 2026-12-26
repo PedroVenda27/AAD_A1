@@ -1,0 +1,128 @@
+=== benchmark 60 s examples/deti_4_2_37_original.pdf
+implementation ... server + clients (unit = 8000000 attempts)
+file type ........ PDF
+modified size .... 8626 bytes (135 chunks of 64 bytes with the SHA1 trailer)
+nonce ............ 12 characters at offset 8592 (filler of 0 bytes)
+chunks/attempt ... 1 (the first 134 chunks are processed only once)
+a1_server: listening on port 24620, waiting for clients ...
+searching for 32 zero bits (benchmark mode) ...
+a1_server: client connected (1 active)
+a1_server: client connected (2 active)
+a1_server: client connected (3 active)
+a1_server: client connected (4 active)
+a1_server: client connected (5 active)
+a1_server: client connected (6 active)
+a1_server: client connected (7 active)
+a1_server: client connected (8 active)
+a1_server: client connected (9 active)
+a1_server: client connected (10 active)
+a1_server: client connected (11 active)
+a1_server: client connected (12 active)
+a1_server: client connected (13 active)
+a1_server: client connected (14 active)
+a1_server: client connected (15 active)
+a1_server: client connected (16 active)
+a1_server: solution found by a client (counter 2473224473)
+attempts ......... 2513224480 in 6.532 s
+attempts/s ....... 384771484 (2.309e+10 per minute)
+chunk updates/s .. 384771484 (2.309e+10 per minute)
+solutions ........ 1
+counter .......... 2473224473
+SHA1 ............. 5a81c8cc14b4f97b56ca2140786e1df700000000
+written to ....... /tmp/a1_sock_bench_out
+=== benchmark 60 s examples/example_frame_001_original.png
+implementation ... server + clients (unit = 8000000 attempts)
+file type ........ PNG
+modified size .... 32284 bytes (505 chunks of 64 bytes with the SHA1 trailer)
+nonce ............ 12 characters at offset 32256 (filler of 13 bytes)
+chunks/attempt ... 1 (the first 504 chunks are processed only once)
+a1_server: listening on port 24620, waiting for clients ...
+searching for 32 zero bits (benchmark mode) ...
+a1_server: client connected (1 active)
+a1_server: client connected (2 active)
+a1_server: client connected (3 active)
+a1_server: client connected (4 active)
+a1_server: client connected (5 active)
+a1_server: client connected (6 active)
+a1_server: client connected (7 active)
+a1_server: client connected (8 active)
+a1_server: client connected (9 active)
+a1_server: client connected (10 active)
+a1_server: client connected (11 active)
+a1_server: client connected (12 active)
+a1_server: client connected (13 active)
+a1_server: client connected (14 active)
+a1_server: client connected (15 active)
+a1_server: client connected (16 active)
+a1_server: solution found by a client (counter 1615017600)
+attempts ......... 1711017608 in 5.740 s
+attempts/s ....... 298086500 (1.789e+10 per minute)
+chunk updates/s .. 298086500 (1.789e+10 per minute)
+solutions ........ 1
+counter .......... 1615017600
+SHA1 ............. 7211de8a483687f3f5fa6631f50a0eef00000000
+written to ....... /tmp/a1_sock_bench_out
+=== benchmark 60 s examples/example_frame_001.ppm
+implementation ... server + clients (unit = 8000000 attempts)
+file type ........ PPM
+modified size .... 114090 bytes (1783 chunks of 64 bytes with the SHA1 trailer)
+nonce ............ 42 LSBs at offset 114048 (filler of 0 bytes)
+chunks/attempt ... 1 (the first 1782 chunks are processed only once)
+a1_server: listening on port 24620, waiting for clients ...
+searching for 32 zero bits (benchmark mode) ...
+a1_server: client connected (1 active)
+a1_server: client connected (2 active)
+a1_server: client connected (3 active)
+a1_server: client connected (4 active)
+a1_server: client connected (5 active)
+a1_server: client connected (6 active)
+a1_server: client connected (7 active)
+a1_server: client connected (8 active)
+a1_server: client connected (9 active)
+a1_server: client connected (10 active)
+a1_server: client connected (11 active)
+a1_server: client connected (12 active)
+a1_server: client connected (13 active)
+a1_server: client connected (14 active)
+a1_server: client connected (15 active)
+a1_server: client connected (16 active)
+a1_server: solution found by a client (counter 1150101451)
+attempts ......... 1238101456 in 4.043 s
+attempts/s ....... 306259644 (1.838e+10 per minute)
+chunk updates/s .. 306259644 (1.838e+10 per minute)
+solutions ........ 1
+counter .......... 1150101451
+SHA1 ............. c8577147ed9038976bfa23b9fba717f600000000
+written to ....... /tmp/a1_sock_bench_out
+=== benchmark 60 s inputs/example_frame_001.gif
+implementation ... server + clients (unit = 8000000 attempts)
+file type ........ GIF
+modified size .... 33949 bytes (531 chunks of 64 bytes with the SHA1 trailer)
+nonce ............ 12 characters at offset 33935 (filler of 0 bytes)
+chunks/attempt ... 1 (the first 530 chunks are processed only once)
+a1_server: listening on port 24620, waiting for clients ...
+searching for 32 zero bits (benchmark mode) ...
+a1_server: client connected (1 active)
+a1_server: client connected (2 active)
+a1_server: client connected (3 active)
+a1_server: client connected (4 active)
+a1_server: client connected (5 active)
+a1_server: client connected (6 active)
+a1_server: client connected (7 active)
+a1_server: client connected (8 active)
+a1_server: client connected (9 active)
+a1_server: client connected (10 active)
+a1_server: client connected (11 active)
+a1_server: client connected (12 active)
+a1_server: client connected (13 active)
+a1_server: client connected (14 active)
+a1_server: client connected (15 active)
+a1_server: client connected (16 active)
+a1_server: solution found by a client (counter 9027016616)
+attempts ......... 9067016624 in 22.433 s
+attempts/s ....... 404179522 (2.425e+10 per minute)
+chunk updates/s .. 404179522 (2.425e+10 per minute)
+solutions ........ 1
+counter .......... 9027016616
+SHA1 ............. ac1a2f97bdc99151d305290c0e63040b00000000
+written to ....... /tmp/a1_sock_bench_out

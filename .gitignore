@@ -1,0 +1,30 @@
+# executables
+cpu
+avx
+avx2
+avx512
+neon
+omp
+mpi
+shani
+server
+client
+cuda
+cuda_kernel.cubin
+opencl
+ispc
+ispc_kernel.o
+ispc.h
+hip
+sycl
+metal
+metal.metal
+
+wasm_host
+src/wasm.js
+src/wasm.wasm
+src/wasm_simd.js
+src/wasm_simd.wasm
+
+# temporary files
+*.tmp.*

@@ -1,0 +1,184 @@
+\documentclass[10pt]{beamer}
+
+\usetheme[progressbar=frametitle]{metropolis}
+\usecolortheme{wolf}
+\usepackage{appendixnumberbeamer}
+
+\usepackage{booktabs}
+\usepackage[scale=2]{ccicons}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+
+\usepackage{xspace}
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+
+
+\title{First practical assignment — modification of the SHA1 hash of some files}
+\subtitle{Arquiteturas de Alto Desempenho 2026/2027}
+\author{Rúben Franco 114827 \\ Diogo Carvalho 113221 \\ Pedro Venda 139321 \\ José Fernandes 114472}
+\institute{Universidade de Aveiro}
+\titlegraphic{%
+    \includegraphics[width=.2\textwidth]{logo_ua_2.png}\hfill
+}
+
+\makeatletter
+\setbeamertemplate{title page}{
+  \begin{minipage}[b][\paperheight]{\textwidth}
+    \vfill%
+    \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
+    \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
+    \usebeamertemplate*{title separator}
+    \ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
+    \ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
+    \vfill
+    \ifx\inserttitlegraphic\@empty\else\inserttitlegraphic\fi
+    \vspace*{1cm}
+  \end{minipage}
+}
+\makeatother
+
+\begin{document}
+
+% ======================================================================
+%  CAPA
+% ======================================================================
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ======================================================================
+%  ÍNDICE
+% ======================================================================
+\begin{frame}{Índice}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ======================================================================
+%  1. INTRODUCTION
+% ======================================================================
+\section{Introdução}
+
+\begin{frame}{Introdução}
+  \begin{itemize}
+    \item \textbf{Objetivo:} modificar um ficheiro para que o seu hash \textbf{SHA1} termine em pelo menos \textbf{32 bits a zero} por \textbf{brute force};
+    \item \textbf{Tipos de ficheiro:} PDF (Comentário), PNG (Blocos), PNM (Valores dos Pixeis) e \textbf{GIF} (Comentário);
+    \item \textbf{Implementações:} CPU (escalar, AVX/AVX2/AVX512, SHA-NI, ISPC), GPU (CUDA, OpenCL) e distribuído (OpenMP, MPI, servidor/clientes, WebAssembly);
+  \end{itemize}
+\end{frame}
+
+\section{Hardware}
+
+\begin{frame}{Máquinas}
+  \small
+  \begin{itemize}
+    \item \textbf{Intel Core i7-1165G7} (4C/8T) --- Nvidia Quadro T500 --- Fedora 45;
+    \item \textbf{Apple M5} (10C/10T) --- Apple M5 10-core GPU --- macOS 27.2;
+    \item \textbf{AMD Ryzen 7 5800HS} (8C/16T) --- Nvidia RTX 3050 --- WSL Ubuntu;
+    \item \textbf{Intel Core i7-10510U} (4C/8T) --- Intel UHD Graphics 620 --- Fedora 45;
+    \item \textbf{Banana} --- Nvidia GTX 1660 Ti --- Ubuntu 26.04 LTS;
+  \end{itemize}
+\end{frame}
+
+% ======================================================================
+%  2. AI USE
+% ======================================================================
+\section{Uso de IA}
+
+\begin{frame}{Ferramentas de IA}
+\begin{itemize}
+    \item Utilizámos o \textbf{Claude} e o \textbf{Gemini} como ferramenta de apoio ao desenvolvimento.
+
+    \item Com o \textbf{Claude} fornecemos o enunciado completo, bem como as pastas e guiões. Por cada função realizada, foram feitos testes individuais e houve uma comparação constante com os resultados obtidos a partir da resolução da AI, de forma a garantir conformidade. 
+    \item Com o \textbf{Gemini} foi feita uma adaptação do código desenvolvido para corrigir compatibilidades entre os dispositivos, nomeadamente o Mac;
+    \item A utilização da IA permitiu \textbf{acelerar o desenvolvimento do código} e facilitou o \textbf{esclarecimento de dúvidas} entre elementos do grupo relativamente ao código desenvolvido. Foi também uma boa ajuda para \textbf{confirmar a veracidade} dos resultados.
+\end{itemize}
+\end{frame}
+
+% ======================================================================
+%  3. CHALLENGES
+% ======================================================================
+\section{Desafios}
+
+\begin{frame}{Desafios e Dificuldades}
+\small
+\begin{itemize}
+    \item \textbf{Diferenças de hardware:} a utilização de computadores com processadores e sistemas operativos distintos, dificultou um pouco a nivel de compatibilidades a comparação dos resultados.
+
+    \item \textbf{OpenCL:} Verificamos ainda que consumo de energia não era uniforme e  estabilizava em níveis diferentes de máquina para máquina, dependendo também do estado de alimentação, o que por vezes comprometia a fiabilidade e a comparação das medições.
+
+    
+    \item \textbf{Medição de energia:} foi necessário adaptar os softwares e procedimentos de medição para garantir maior consistência e fiabilidade dos resultados.
+
+    \item \textbf{WebAssembly:} muito mais lento que o nativo --- só foi possível um \textbf{benchmark de 10~s} (tentativas/s), sem concluir a solução de 32 bits. Logo, sem ficheiro modificado nem energia total.
+\end{itemize}
+\end{frame}
+
+% ======================================================================
+%  4. CONCLUSION  (resultados + conclusões)
+% ======================================================================
+\section{Conclusão}
+
+\begin{frame}{Resultados}
+\begin{table}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{0.9}
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lrrrrrrrr}
+      & \multicolumn{2}{c}{i7-1165G7, Fedora}
+      & \multicolumn{2}{c}{M5, macOS}
+      & \multicolumn{2}{c}{5800HS, Windows}
+      & \multicolumn{2}{c}{i7-10510U, Fedora} \\
+      \cmidrule(lr){2-3}
+      \cmidrule(lr){4-5}
+      \cmidrule(lr){6-7}
+      \cmidrule(lr){8-9}
+
+      Algoritmo & E (J) & T/s
+      & E (J) & T/s
+      & E (J) & T/s
+      & E (J) & T/s \\
+      \midrule
+
+      CPU           & 614 & $1.33{\times}10^{7}$ & 184 & $2.11{\times}10^{7}$ & 938 & $1.33{\times}10^{7}$ & 2336 & $9.03{\times}10^{6}$ \\
+      AVX           & 198 & $2.89{\times}10^{7}$ & --  & --                   & 500 & $2.50{\times}10^{7}$ & 1137 & $2.17{\times}10^{7}$ \\
+      AVX2          & 132 & $4.53{\times}10^{7}$ & --  & --                   & 288 & $4.33{\times}10^{7}$ & 786 & $3.50{\times}10^{7}$ \\
+      AVX512        & 105 & $5.70{\times}10^{7}$ & --  & --                   & --  & --                   & -- & -- \\
+      NEON          & --  & --                   & 117 & $3.65{\times}10^{7}$ & --  & --                   & -- & -- \\
+      SHANI         & 287 & $2.00{\times}10^{7}$ & --  & --                   & 1027 & $1.22{\times}10^{7}$ & -- & -- \\
+      ISPC          & --  & --                   & 242 & $1.93{\times}10^{7}$ & 987 & $1.27{\times}10^{7}$ & -- & -- \\
+      OMP           & 52  & $2.27{\times}10^{8}$ & 59  & $2.32{\times}10^{8}$ & 50 & $2.50{\times}10^{8}$ & 333 & $1.06{\times}10^{8}$ \\
+      MPI           & --  & --                   & 75  & $2.04{\times}10^{8}$ & 44 & $2.83{\times}10^{8}$ & -- & $7.03{\times}10^{6}$ \\
+      SRV+CLI & 118 & $3.30{\times}10^{7}$ & --  & --                   & 42 & $3.00{\times}10^{8}$ & 464 & $1.31{\times}10^{8}$ \\
+      OPENCL        & --  & --                   & 22  & $4.08{\times}10^{8}$ & 833 & $1.50{\times}10^{7}$ & 846 & $6.02{\times}10^{7}$ \\
+      METAL         & --  & --                   & 22  & $4.24{\times}10^{8}$ & --  & --                   & -- & -- \\
+      CUDA          & --  & --                   & --  & --                   & 14 & $1.23{\times}10^{9}$ & -- & -- \\
+      WASM          & --  & $3.35{\times}10^{6}$ & 78  & $1.10{\times}10^{7}$                   & 2998 & $4.17{\times}10^{6}$ & -- & $1.98{\times}10^{6}$ \\
+      oneAPI (CPU)  & --  & --                   & --  & --                   & --  & --                   & 731.73 & $5.29{\times}10^{7}$ \\
+      \bottomrule
+    \end{tabular}%
+  }
+
+  \caption{Tentativas/s e Energia(J) comparação em diferentes máquinas para o mesmo tipo de ficheiro (pdf)}
+\end{table}
+\end{frame}
+
+\begin{frame}{Conclusão}
+  \begin{itemize}
+    \item Algoritmos no \textbf{CPU} apresentam uma \textbf{correlação} entre a energia total e as tentativas/seg. Quanto maior o número de tentativas, menor o consumo de energia e vice-versa. Isto acontece, pois o tamanho dos registos é limitado.
+    \item A \textbf{GPU} tende a ser a solução mais rápida \emph{e} mais eficiente em energia, pois permite algoritmos de paralelização.
+    \item Existe uma correlação entre o uso de múltiplos \textit{cores} (OpenMP / MPI / servidor+clientes), em performance e eficiência, face a 1 core.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusão}
+  \begin{itemize}
+    \item No \textbf{modo de desempenho} a CPU quase não acelera (limitada termicamente a $\sim$85\,$^{\circ}$C) mas gasta muito mais energia: mais watts não dão proporcionalmente mais velocidade.
+    \item A comparação entre máquinas mostra como as \textbf{especificações} e o \textbf{modo de energia} afetam tanto o desempenho como o consumo.
+  \end{itemize}
+\end{frame}
+
+\end{document}
